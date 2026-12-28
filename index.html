@@ -3,59 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101114">
+<meta name="theme-color" content="#0b0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Momentum</title>
+<title>Momentum — Make today count</title>
 <style>
-:root{color-scheme:dark;--bg:#101114;--panel:#1a1c22;--muted:#9296a3;--accent:#b9f36a;--line:#2a2d35}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f7;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom));max-width:620px;margin-inline:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 18px}h1{font-size:26px;margin:0;letter-spacing:-.8px}small,.muted{color:var(--muted)}.date{font-size:13px;margin-top:5px}
-.level{font-size:12px;color:var(--accent);border:1px solid #43552b;padding:8px 11px;border-radius:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
-.hero{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.big{font-size:34px;font-weight:750;margin:5px 0}.xp{font-size:13px;color:var(--accent)}
-.track{height:8px;background:#30333b;border-radius:20px;overflow:hidden;margin-top:14px}.fill{height:100%;background:var(--accent);width:0%;border-radius:20px}
-h2{font-size:18px;margin:22px 2px 10px}.habit{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.check{width:25px;height:25px;border:1.5px solid #626774;border-radius:9px;background:transparent;color:#101114;font-size:16px}.check.done{background:var(--accent);border-color:var(--accent)}.habit-name{flex:1}.habit-name.done{text-decoration:line-through;color:var(--muted)}
-button,input{font:inherit}button{cursor:pointer}.addrow{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#111318;border:1px solid var(--line);border-radius:12px;padding:12px;color:white} .add{background:var(--accent);border:0;border-radius:12px;padding:0 16px;color:#111;font-weight:700}
-.goal{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.goal:last-child{border:0}.foot{font-size:12px;color:var(--muted);line-height:1.5;margin:20px 3px}
+:root{color-scheme:dark;--bg:#0b0d10;--surface:#13171c;--surface2:#191f25;--line:#252d34;--text:#f3f5f2;--muted:#89949b;--lime:#c7f36b;--lime2:#a8d94d;--blue:#8dbbff;--orange:#ffb875;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#263421 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;max-width:760px;margin:auto;padding:env(safe-area-inset-top) 17px calc(34px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 18px}.brand{display:flex;align-items:center;gap:10px}.mark{width:35px;height:35px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:#10150a;font-weight:950;font-size:20px;box-shadow:0 5px 24px #c7f33624}.brandname{font-size:18px;font-weight:800;letter-spacing:-.5px}.subdate{font-size:12px;color:var(--muted);margin-top:2px}.profile{width:38px;height:38px;border:1px solid #3a4448;background:#1b2324;border-radius:50%;display:grid;place-items:center;color:var(--lime);font-weight:750}
+.welcome{margin:12px 1px 17px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);font-weight:750}.welcome h1{font-size:clamp(27px,7vw,36px);line-height:1.1;letter-spacing:-1.2px;margin:7px 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#1b2420,#151b1b 60%,#18201a);border:1px solid #33402e;border-radius:26px;padding:20px;margin:18px 0 14px;box-shadow:0 16px 45px #0005}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-78px;top:-90px;border:1px solid #c7f33620;box-shadow:0 0 0 22px #c7f33608,0 0 0 46px #c7f33605}.herohead{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.pill{border:1px solid #566b39;background:#29351d;color:var(--lime);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:750}.hero-body{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;position:relative;z-index:1}.progress-number{font-size:48px;letter-spacing:-2px;font-weight:800;line-height:1}.progress-number span{font-size:23px;color:#a9b69e}.hero-copy{color:#b3beb0;font-size:13px;margin-top:7px}.ring{width:104px;height:104px;flex:none;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}.ring .back{stroke:#344038}.ring .front{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:276.46;stroke-dashoffset:276.46;transition:stroke-dashoffset .3s}.ring-label{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 23px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px 12px}.stat-icon{font-size:16px}.stat-num{font-size:20px;font-weight:800;margin-top:6px;letter-spacing:-.5px}.stat-label{font-size:11px;color:var(--muted);margin-top:1px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px}.section-head h2{font-size:18px;letter-spacing:-.4px;margin:0}.textbtn{border:0;background:none;color:var(--lime);font-size:12px;font-weight:750;padding:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px}.daystrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:1px 0 13px}.day{border:1px solid transparent;border-radius:13px;text-align:center;padding:8px 0;color:var(--muted);font-size:10px}.day strong{display:block;color:var(--text);font-size:13px;margin-top:5px}.day.today{background:#27321d;border-color:#526a32;color:var(--lime)}.day.today strong{color:var(--lime)}.day.past strong{color:#a9b4ad}
+.habit-list{display:flex;flex-direction:column}.habit{display:flex;align-items:center;gap:12px;padding:13px 1px;border-top:1px solid var(--line)}.habit:first-child{border-top:0}.habit-check{width:28px;height:28px;flex:none;border:1.5px solid #48545a;border-radius:10px;background:#171d21;color:#10150a;font-weight:900}.habit-check.done{background:var(--lime);border-color:var(--lime)}.habit-info{min-width:0;flex:1}.habit-title{font-size:14px;font-weight:650}.habit-title.done{text-decoration:line-through;color:#77817e}.habit-meta{font-size:11px;color:var(--muted);margin-top:2px}.habit-tag{font-size:10px;color:#aab4af;background:#20272b;padding:5px 8px;border-radius:8px}.addrow{display:flex;gap:8px;margin-top:12px}.addrow input,.goal-form input{flex:1;min-width:0;background:#0e1215;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none}.addrow input:focus,.goal-form input:focus{border-color:#789b45}.primary{background:var(--lime);border:0;color:#11170a;border-radius:12px;padding:0 15px;font-weight:800}.empty{color:var(--muted);font-size:13px;padding:14px 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px}.mini-top{display:flex;justify-content:space-between;align-items:center}.mini-title{font-size:13px;font-weight:700}.mini-icon{font-size:17px}.mini-value{font-size:23px;font-weight:800;margin-top:10px}.mini-note{font-size:11px;color:var(--muted)}
+.goal{padding:12px 0;border-top:1px solid var(--line)}.goal:first-child{border-top:0;padding-top:2px}.goalrow{display:flex;justify-content:space-between;gap:10px;font-size:13px}.goalname{font-weight:650}.goalpct{color:var(--lime);font-weight:750}.goalbar{height:5px;border-radius:10px;background:#293137;margin-top:9px;overflow:hidden}.goalbar span{display:block;height:100%;background:linear-gradient(90deg,#8dbb4b,var(--lime));border-radius:10px}.goal-form{display:flex;gap:8px;margin-top:12px}
+.focus{background:linear-gradient(130deg,#1b202a,#151a21);border:1px solid #2a3544;border-radius:20px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.focus h3{margin:3px 0;font-size:16px}.focus p{font-size:11px;color:var(--muted);margin:0}.focus button{border:1px solid #53657d;background:#202b3a;color:#c4d8ff;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:700}
+.footer{text-align:center;color:#66716e;font-size:10px;margin:25px 8px 5px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:#e5f7c9;color:#17200d;border-radius:14px;padding:10px 15px;font-size:12px;font-weight:750;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 25px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){body{padding-left:25px;padding-right:25px}.hero{padding:25px}.ring{width:118px;height:118px}}
 </style>
 </head>
 <body>
-<header><div><h1>Momentum</h1><div class="date" id="today"></div></div><div class="level" id="level">LEVEL 1</div></header>
-<section class="card">
- <div class="hero"><div><div class="eyebrow">Today's progress</div><div class="big" id="percent">0%</div><div class="xp" id="xp">0 XP earned today</div></div><div style="font-size:38px">✦</div></div>
- <div class="track"><div class="fill" id="bar"></div></div>
+<header class="top"><div class="brand"><div class="mark">M</div><div><div class="brandname">momentum</div><div class="subdate" id="date"></div></div></div><div class="profile">M</div></header>
+<section class="welcome"><div class="eyebrow">Your personal performance space</div><h1>Make today<br>count.</h1><p>Small wins. Strong habits. Real momentum.</p></section>
+<section class="hero">
+ <div class="herohead"><span class="eyebrow">Daily overview</span><span class="pill" id="levelPill">✦ LEVEL 1</span></div>
+ <div class="hero-body"><div><div class="progress-number"><span id="percent">0</span><span>%</span></div><div class="hero-copy" id="progressCopy">A fresh start. Let's get moving.</div><div class="hero-copy" id="xpLine">0 / 100 XP to next level</div></div>
+ <div class="ring"><svg viewBox="0 0 100 100"><circle class="back" cx="50" cy="50" r="44"/><circle class="front" id="ring" cx="50" cy="50" r="44"/></svg><div class="ring-label" id="ringText">0/0</div></div></div>
 </section>
-<h2>Today's habits</h2>
-<section class="card" id="habits"></section>
-<div class="addrow"><input id="newHabit" placeholder="Add a habit…" maxlength="45"><button class="add" id="add">Add</button></div>
-<h2>Your goals</h2>
-<section class="card" id="goals">
- <div class="goal"><span>Stay consistent this week</span><span class="muted">7-day focus</span></div>
- <div class="goal"><span>Build a strong routine</span><span class="muted">One day at a time</span></div>
+<section class="stats">
+ <div class="stat"><div class="stat-icon">⚡</div><div class="stat-num" id="xpStat">0</div><div class="stat-label">Total XP</div></div>
+ <div class="stat"><div class="stat-icon">🔥</div><div class="stat-num" id="streakStat">0 days</div><div class="stat-label">Current streak</div></div>
+ <div class="stat"><div class="stat-icon">✓</div><div class="stat-num" id="doneStat">0</div><div class="stat-label">Done today</div></div>
 </section>
-<p class="foot">Your habits and progress are saved in this browser on this iPhone. They are not uploaded or synced. Avoid clearing Safari website data unless you have exported a backup.</p>
+<div class="section-head"><h2>Your week</h2><span class="eyebrow" id="weekLabel">THIS WEEK</span></div>
+<section class="panel"><div class="daystrip" id="days"></div>
+<div class="section-head" style="margin:7px 0 5px"><h2>Daily habits</h2><button class="textbtn" id="resetDay">Reset today</button></div>
+<div class="habit-list" id="habits"></div>
+<div class="addrow"><input id="habitInput" maxlength="40" placeholder="Add a habit…"><button class="primary" id="addHabit">Add</button></div></section>
+<div class="section-head"><h2>Keep building</h2><span class="eyebrow">YOUR TARGETS</span></div>
+<div class="two">
+ <div class="mini-card"><div class="mini-top"><span class="mini-title">Weekly target</span><span class="mini-icon">🎯</span></div><div class="mini-value" id="weeklyCount">0 / 20</div><div class="mini-note">habits completed this week</div></div>
+ <div class="mini-card"><div class="mini-top"><span class="mini-title">Consistency</span><span class="mini-icon">◈</span></div><div class="mini-value" id="consistency">0%</div><div class="mini-note">of today's habits completed</div></div>
+</div>
+<div class="section-head"><h2>Personal goals</h2><button class="textbtn" id="goalToggle">+ Add goal</button></div>
+<section class="panel"><div id="goals"></div><div class="goal-form" id="goalForm" hidden><input id="goalInput" maxlength="55" placeholder="What are you working towards?"><button class="primary" id="addGoal">Add</button></div></section>
+<div class="section-head"><h2>Focus session</h2><span class="eyebrow">DEEP WORK</span></div>
+<section class="focus"><div><div class="eyebrow">One thing at a time</div><h3 id="timerText">25:00</h3><p>Take a focused break from distractions.</p></div><button id="timerBtn">Start focus</button></section>
+<p class="footer">Built for progress, not perfection. Your data stays in this browser on this device.</p>
+<div class="toast" id="toast"></div>
 <script>
-const defaults=[{name:"Read",done:false},{name:"Exercise",done:false},{name:"Revise",done:false},{name:"Plan tomorrow",done:false}];
-const key="momentum-v1";
-let state;try{state=JSON.parse(localStorage.getItem(key))||{habits:defaults,totalXP:0}}catch(e){state={habits:defaults,totalXP:0}}
-const today=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
-document.getElementById("today").textContent=today;
-function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+const KEY="momentum-premium-v2";
+const todayKey=()=>new Date().toLocaleDateString("en-CA");
+const seed={habits:[{id:1,name:"Read",category:"Mind"},{id:2,name:"Move your body",category:"Health"},{id:3,name:"Study",category:"Learning"},{id:4,name:"Plan tomorrow",category:"Routine"}],done:{},goals:[{name:"Build a consistent routine",progress:0}],xp:0,streak:0,lastDoneDate:"",history:{}};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){data=seed}
+if(!data.done)data.done={};if(!data.history)data.history={};if(!data.goals)data.goals=[];
+const $=id=>document.getElementById(id), dateKey=todayKey();
+$("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function isDone(id){return !!data.done[dateKey]?.[id]}
+function completed(){return data.habits.filter(h=>isDone(h.id)).length}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1700)}
 function render(){
- const done=state.habits.filter(h=>h.done).length, total=state.habits.length, pct=total?Math.round(done/total*100):0;
- document.getElementById("percent").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";
- document.getElementById("xp").textContent=done*10+" XP earned today";
- document.getElementById("level").textContent="LEVEL "+(Math.floor(state.totalXP/100)+1);
- const host=document.getElementById("habits");host.innerHTML="";
- state.habits.forEach((h,i)=>{const row=document.createElement("div");row.className="habit";
- const b=document.createElement("button");b.className="check"+(h.done?" done":"");b.textContent=h.done?"✓":"";b.setAttribute("aria-label","Toggle "+h.name);b.onclick=()=>{h.done=!h.done;state.totalXP+=h.done?10:-10;state.totalXP=Math.max(0,state.totalXP);save()};
- const name=document.createElement("div");name.className="habit-name"+(h.done?" done":"");name.textContent=h.name;row.append(b,name);host.append(row)});
+ const total=data.habits.length,done=completed(),pct=total?Math.round(done/total*100):0;
+ $("percent").textContent=pct;$("ringText").textContent=done+"/"+total;$("ring").style.strokeDashoffset=276.46-(276.46*pct/100);
+ $("progressCopy").textContent=pct===100?"All done. You showed up today.":pct>=50?"You're building real momentum.":pct>0?"Good start. Keep the chain moving.":"A fresh start. Let's get moving.";
+ const level=Math.floor(data.xp/100)+1,into=data.xp%100;
+ $("levelPill").textContent="✦ LEVEL "+level;$("xpLine").textContent=into+" / 100 XP to next level";$("xpStat").textContent=data.xp;$("streakStat").textContent=data.streak+" days";$("doneStat").textContent=done;
+ $("consistency").textContent=pct+"%";
+ let weekDone=0;for(let i=0;i<7;i++){let d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)+i);let k=d.toLocaleDateString("en-CA");weekDone+=Object.values(data.history[k]||{}).filter(Boolean).length+(k===dateKey?0:0)}
+ $("weeklyCount").textContent=weekDone+" / 20";
+ const days=$("days");days.innerHTML="";const now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+ for(let i=0;i<7;i++){let d=new Date(monday);d.setDate(monday.getDate()+i);let k=d.toLocaleDateString("en-CA"),el=document.createElement("div");el.className="day"+(k===dateKey?" today":"")+(k<dateKey?" past":"");el.innerHTML=d.toLocaleDateString(undefined,{weekday:"short"}).slice(0,2)+"<strong>"+d.getDate()+"</strong>";if(k===dateKey)el.title="Today";days.append(el)}
+ const list=$("habits");list.innerHTML="";
+ data.habits.forEach(h=>{let row=document.createElement("div");row.className="habit";let b=document.createElement("button");b.className="habit-check"+(isDone(h.id)?" done":"");b.textContent=isDone(h.id)?"✓":"";b.onclick=()=>toggle(h.id);let info=document.createElement("div");info.className="habit-info";let title=document.createElement("div");title.className="habit-title"+(isDone(h.id)?" done":"");title.textContent=h.name;let meta=document.createElement("div");meta.className="habit-meta";meta.textContent=h.category||"Daily habit";info.append(title,meta);let tag=document.createElement("span");tag.className="habit-tag";tag.textContent="+10 XP";row.append(b,info,tag);list.append(row)});
+ if(!data.habits.length)list.innerHTML='<div class="empty">No habits yet. Add your first one above.</div>';
+ const goals=$("goals");goals.innerHTML="";data.goals.forEach((g,i)=>{let el=document.createElement("div");el.className="goal";let row=document.createElement("div");row.className="goalrow";let n=document.createElement("span");n.className="goalname";n.textContent=g.name;let p=document.createElement("span");p.className="goalpct";p.textContent=(g.progress||0)+"%";row.append(n,p);let bar=document.createElement("div");bar.className="goalbar";let fill=document.createElement("span");fill.style.width=(g.progress||0)+"%";bar.append(fill);el.append(row,bar);el.onclick=()=>{g.progress=Math.min(100,(g.progress||0)+10);persist();toast("Goal progress updated")};el.title="Tap to add 10% progress";goals.append(el)});if(!data.goals.length)goals.innerHTML='<div class="empty">Add a goal to give your effort direction.</div>';
 }
-document.getElementById("add").onclick=()=>{const input=document.getElementById("newHabit"),name=input.value.trim();if(!name)return;state.habits.push({name,done:false});input.value="";save()};
-document.getElementById("newHabit").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("add").click()});
-render();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+function toggle(id){let before=isDone(id);if(!data.done[dateKey])data.done[dateKey]={};data.done[dateKey][id]=!before;data.xp=Math.max(0,data.xp+(before?-10:10));data.history[dateKey]={...data.done[dateKey]};let all=data.habits.length>0&&completed()===data.habits.length;if(all&&data.lastDoneDate!==dateKey){let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.toLocaleDateString("en-CA");data.streak=data.lastDoneDate===yesterday?data.streak+1:1;data.lastDoneDate=dateKey;toast("Daily habits completed — nice work!")}else toast(before?"Habit unchecked":"Habit completed · +10 XP");persist()}
+$("addHabit").onclick=()=>{let v=$("habitInput").value.trim();if(!v)return;data.habits.push({id:Date.now(),name:v,category:"Personal"});$("habitInput").value="";persist();toast("Habit added")};
+$("habitInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("addHabit").click()});
+$("resetDay").onclick=()=>{if(confirm("Reset today's habit checkmarks? Your total XP will stay the same.")){data.done[dateKey]={};data.history[dateKey]={};persist();toast("Today reset")}};
+$("goalToggle").onclick=()=>{$("goalForm").hidden=!$("goalForm").hidden;if(!$("goalForm").hidden)$("goalInput").focus()};
+$("addGoal").onclick=()=>{let v=$("goalInput").value.trim();if(!v)return;data.goals.push({name:v,progress:0});$("goalInput").value="";$("goalForm").hidden=true;persist();toast("Goal added")};
+let seconds=1500,interval=null;
+function timerDisplay(){$("timerText").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+$("timerBtn").onclick=()=>{if(interval){clearInterval(interval);interval=null;$("timerBtn").textContent="Resume";return}if(seconds===0)seconds=1500;$("timerBtn").textContent="Pause";interval=setInterval(()=>{seconds--;timerDisplay();if(seconds<=0){clearInterval(interval);interval=null;$("timerBtn").textContent="Start again";toast("Focus session complete")}},1000)};
+render();timerDisplay();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body></html>
