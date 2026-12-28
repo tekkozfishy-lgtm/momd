@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Momentum</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1a1c22;--muted:#9296a3;--accent:#b9f36a;--line:#2a2d35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f7;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom));max-width:620px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 18px}h1{font-size:26px;margin:0;letter-spacing:-.8px}small,.muted{color:var(--muted)}.date{font-size:13px;margin-top:5px}
+.level{font-size:12px;color:var(--accent);border:1px solid #43552b;padding:8px 11px;border-radius:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
+.hero{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.big{font-size:34px;font-weight:750;margin:5px 0}.xp{font-size:13px;color:var(--accent)}
+.track{height:8px;background:#30333b;border-radius:20px;overflow:hidden;margin-top:14px}.fill{height:100%;background:var(--accent);width:0%;border-radius:20px}
+h2{font-size:18px;margin:22px 2px 10px}.habit{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.check{width:25px;height:25px;border:1.5px solid #626774;border-radius:9px;background:transparent;color:#101114;font-size:16px}.check.done{background:var(--accent);border-color:var(--accent)}.habit-name{flex:1}.habit-name.done{text-decoration:line-through;color:var(--muted)}
+button,input{font:inherit}button{cursor:pointer}.addrow{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#111318;border:1px solid var(--line);border-radius:12px;padding:12px;color:white} .add{background:var(--accent);border:0;border-radius:12px;padding:0 16px;color:#111;font-weight:700}
+.goal{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.goal:last-child{border:0}.foot{font-size:12px;color:var(--muted);line-height:1.5;margin:20px 3px}
+</style>
+</head>
+<body>
+<header><div><h1>Momentum</h1><div class="date" id="today"></div></div><div class="level" id="level">LEVEL 1</div></header>
+<section class="card">
+ <div class="hero"><div><div class="eyebrow">Today's progress</div><div class="big" id="percent">0%</div><div class="xp" id="xp">0 XP earned today</div></div><div style="font-size:38px">✦</div></div>
+ <div class="track"><div class="fill" id="bar"></div></div>
+</section>
+<h2>Today's habits</h2>
+<section class="card" id="habits"></section>
+<div class="addrow"><input id="newHabit" placeholder="Add a habit…" maxlength="45"><button class="add" id="add">Add</button></div>
+<h2>Your goals</h2>
+<section class="card" id="goals">
+ <div class="goal"><span>Stay consistent this week</span><span class="muted">7-day focus</span></div>
+ <div class="goal"><span>Build a strong routine</span><span class="muted">One day at a time</span></div>
+</section>
+<p class="foot">Your habits and progress are saved in this browser on this iPhone. They are not uploaded or synced. Avoid clearing Safari website data unless you have exported a backup.</p>
+<script>
+const defaults=[{name:"Read",done:false},{name:"Exercise",done:false},{name:"Revise",done:false},{name:"Plan tomorrow",done:false}];
+const key="momentum-v1";
+let state;try{state=JSON.parse(localStorage.getItem(key))||{habits:defaults,totalXP:0}}catch(e){state={habits:defaults,totalXP:0}}
+const today=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+document.getElementById("today").textContent=today;
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+function render(){
+ const done=state.habits.filter(h=>h.done).length, total=state.habits.length, pct=total?Math.round(done/total*100):0;
+ document.getElementById("percent").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("xp").textContent=done*10+" XP earned today";
+ document.getElementById("level").textContent="LEVEL "+(Math.floor(state.totalXP/100)+1);
+ const host=document.getElementById("habits");host.innerHTML="";
+ state.habits.forEach((h,i)=>{const row=document.createElement("div");row.className="habit";
+ const b=document.createElement("button");b.className="check"+(h.done?" done":"");b.textContent=h.done?"✓":"";b.setAttribute("aria-label","Toggle "+h.name);b.onclick=()=>{h.done=!h.done;state.totalXP+=h.done?10:-10;state.totalXP=Math.max(0,state.totalXP);save()};
+ const name=document.createElement("div");name.className="habit-name"+(h.done?" done":"");name.textContent=h.name;row.append(b,name);host.append(row)});
+}
+document.getElementById("add").onclick=()=>{const input=document.getElementById("newHabit"),name=input.value.trim();if(!name)return;state.habits.push({name,done:false});input.value="";save()};
+document.getElementById("newHabit").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("add").click()});
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
